@@ -76,6 +76,9 @@ namespace LyricOverlay
         private TextBlock _placeholder;
         private TextBlock _fontSizeLabel;
         private Button _alignButton;
+        private MenuItem _alignLeftItem;
+        private MenuItem _alignCenterItem;
+        private MenuItem _alignRightItem;
         private Button _themeButton;
         private Button _opacityButton;
         private ScaleTransform _textScale;
@@ -200,7 +203,8 @@ namespace LyricOverlay
             _placeholder.FontFamily = new FontFamily("Malgun Gothic");
             _placeholder.FontSize = 16;
             _placeholder.VerticalAlignment = VerticalAlignment.Center;
-            _placeholder.HorizontalAlignment = HorizontalAlignment.Center;
+            _placeholder.HorizontalAlignment = _textAlign;
+            _placeholder.TextAlignment = ToTextAlignment(_textAlign);
             _placeholder.Foreground = new SolidColorBrush(Color.FromArgb(140, 110, 125, 140));
             _placeholder.IsHitTestVisible = false;
             innerGrid.Children.Add(_placeholder);
@@ -215,6 +219,7 @@ namespace LyricOverlay
             _textBox.VerticalAlignment = VerticalAlignment.Stretch;
             _textBox.VerticalContentAlignment = VerticalAlignment.Center;
             _textBox.HorizontalContentAlignment = _textAlign;
+            _textBox.TextAlignment = ToTextAlignment(_textAlign);
             _textBox.Padding = new Thickness(2, 0, 2, 0);
             _textBox.LayoutTransform = _textScale;
             _textBox.TextChanged += delegate
@@ -295,13 +300,10 @@ namespace LyricOverlay
 
             panel.Children.Add(CreateSeparator());
 
-            // Alignment toggle
-            _alignButton = CreateToolButton("가운데", "왼쪽 / 가운데 정렬 전환", delegate
+            // Alignment cycle: 왼쪽 -> 가운데 -> 오른쪽 -> 왼쪽 ...
+            _alignButton = CreateToolButton("가운데", "글자 정렬 전환: 왼쪽 / 가운데 / 오른쪽 (우클릭 메뉴에서도 선택 가능)", delegate
             {
-                _textAlign = (_textAlign == HorizontalAlignment.Center)
-                    ? HorizontalAlignment.Left
-                    : HorizontalAlignment.Center;
-                ApplyVisualStyle();
+                CycleAlignment();
             });
             panel.Children.Add(_alignButton);
 
@@ -381,6 +383,16 @@ namespace LyricOverlay
             menu.Items.Add(newItem);
 
             menu.Items.Add(new Separator());
+
+            MenuItem alignMenu = new MenuItem();
+            alignMenu.Header = "글자 정렬";
+            _alignLeftItem = CreateAlignmentMenuItem("왼쪽 정렬", HorizontalAlignment.Left);
+            _alignCenterItem = CreateAlignmentMenuItem("가운데 정렬", HorizontalAlignment.Center);
+            _alignRightItem = CreateAlignmentMenuItem("오른쪽 정렬", HorizontalAlignment.Right);
+            alignMenu.Items.Add(_alignLeftItem);
+            alignMenu.Items.Add(_alignCenterItem);
+            alignMenu.Items.Add(_alignRightItem);
+            menu.Items.Add(alignMenu);
 
             MenuItem resetScaleItem = new MenuItem();
             resetScaleItem.Header = "글자 폭 기본(100%)으로 되돌리기";
@@ -507,6 +519,63 @@ namespace LyricOverlay
             }
         }
 
+        private MenuItem CreateAlignmentMenuItem(string header, HorizontalAlignment alignment)
+        {
+            MenuItem item = new MenuItem();
+            item.Header = header;
+            item.IsCheckable = true;
+            item.Click += delegate { SetAlignment(alignment); };
+            return item;
+        }
+
+        private void CycleAlignment()
+        {
+            if (_textAlign == HorizontalAlignment.Left)
+            {
+                SetAlignment(HorizontalAlignment.Center);
+            }
+            else if (_textAlign == HorizontalAlignment.Center)
+            {
+                SetAlignment(HorizontalAlignment.Right);
+            }
+            else
+            {
+                SetAlignment(HorizontalAlignment.Left);
+            }
+        }
+
+        private void SetAlignment(HorizontalAlignment alignment)
+        {
+            _textAlign = alignment;
+            ApplyVisualStyle();
+        }
+
+        private static TextAlignment ToTextAlignment(HorizontalAlignment alignment)
+        {
+            if (alignment == HorizontalAlignment.Left)
+            {
+                return TextAlignment.Left;
+            }
+            if (alignment == HorizontalAlignment.Right)
+            {
+                return TextAlignment.Right;
+            }
+            return TextAlignment.Center;
+        }
+
+        private static string AlignmentLabel(HorizontalAlignment alignment)
+        {
+            if (alignment == HorizontalAlignment.Left)
+            {
+                return "왼쪽";
+            }
+            if (alignment == HorizontalAlignment.Right)
+            {
+                return "오른쪽";
+            }
+            return "가운데";
+        }
+
         private void AdjustFontSize(double delta)
         {
             _fontSize = Math.Max(12.0, Math.Min(72.0, _fontSize + delta));
@@ -530,6 +599,12 @@ namespace LyricOverlay
             _textBox.CaretBrush = new SolidColorBrush(theme.Text);
             _textBox.FontSize = _fontSize;
             _textBox.HorizontalContentAlignment = _textAlign;
+            _textBox.TextAlignment = ToTextAlignment(_textAlign);
+            if (_placeholder != null)
+            {
+                _placeholder.HorizontalAlignment = _textAlign;
+                _placeholder.TextAlignment = ToTextAlignment(_textAlign);
+            }
             _textScale.ScaleX = _textScaleX;
 
             if (_toolbarBorder != null && _toolbarBorder.IsHitTestVisible)
@@ -547,7 +622,19 @@ namespace LyricOverlay
             }
             if (_alignButton != null)
             {
-                _alignButton.Content = (_textAlign == HorizontalAlignment.Center) ? "가운데" : "왼쪽";
+                _alignButton.Content = AlignmentLabel(_textAlign);
+            }
+            if (_alignLeftItem != null)
+            {
+                _alignLeftItem.IsChecked = (_textAlign == HorizontalAlignment.Left);
+            }
+            if (_alignCenterItem != null)
+            {
+                _alignCenterItem.IsChecked = (_textAlign == HorizontalAlignment.Center);
+            }
+            if (_alignRightItem != null)
+            {
+                _alignRightItem.IsChecked = (_textAlign == HorizontalAlignment.Right);
             }
             if (_themeButton != null)
             {
