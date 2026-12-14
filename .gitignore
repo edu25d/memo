@@ -1,0 +1,9 @@
+# Build artifacts
+bin/
+obj/
+*.pdb
+*.user
+*.suo
+
+# Release / compiled output (uncomment *.exe if you don't want binaries tracked in Git)
+# *.exe
