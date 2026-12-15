@@ -49,7 +49,7 @@ namespace KNote
                 Action showHelp = delegate
                 {
                     MessageBox.Show(
-                        "K-Note — 화면 위 다정한 오버레이 노트\n\n" +
+                        "K-Note — 화면 위 다정한 메모 노트\n\n" +
                         "• 새 노트 추가: Ctrl + Shift + M (또는 트레이 아이콘 더블클릭 / 상단 '+' 버튼)\n" +
                         "• 모든 노트 숨김/보이기: Ctrl + Shift + H\n" +
                         "• 창 이동: 상단 '⋮⋮ 이동' 드래그 또는 창 위에서 Alt + 드래그\n" +
@@ -91,8 +91,11 @@ namespace KNote
                     NativeMethods.VK_H,
                     delegate { overlayManager.ToggleAllVisibility(); });
 
-                // Spawn 1 default lyric window immediately on startup
-                overlayManager.CreateMemo(null, null, null);
+                // Run sticky-note welcome sequence, then spawn 1 default note window
+                IntroSequence.RunAndThen(delegate
+                {
+                    overlayManager.CreateMemo(null, null, null);
+                });
 
                 if (!mRegistered)
                 {

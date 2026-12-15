@@ -56,7 +56,7 @@ namespace KNote
 
             _notifyIcon = new WinForms.NotifyIcon();
             _notifyIcon.Icon = _trayIcon;
-            _notifyIcon.Text = "K-Note — 다정한 화면 노트 (Ctrl+Shift+M)";
+            _notifyIcon.Text = "K-Note — 화면 위 다정한 메모 노트";
             _notifyIcon.ContextMenuStrip = menu;
             _notifyIcon.Visible = true;
             _notifyIcon.DoubleClick += delegate { if (onAddMemo != null) onAddMemo(); };
