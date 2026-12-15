@@ -26,14 +26,16 @@ namespace KNote
     internal sealed class OverlayManager
     {
         private readonly List<LyricMemoWindow> _windows = new List<LyricMemoWindow>();
+        private readonly List<StickerWindow> _stickers = new List<StickerWindow>();
         private bool _allVisible = true;
+        private bool _isCapturing;
         private int _staggerCount;
 
         public event Action<bool> VisibilityStateChanged;
 
         public int Count
         {
-            get { return _windows.Count; }
+            get { return _windows.Count + _stickers.Count; }
         }
 
         public bool AreVisible
@@ -92,9 +94,45 @@ namespace KNote
             CreateMemo(style, nextLeft, nextTop);
         }
 
+        public void StartScreenCapture()
+        {
+            if (_isCapturing) return;
+            _isCapturing = true;
+
+            ScreenCaptureOverlay overlay = new ScreenCaptureOverlay(delegate(
+                System.Windows.Media.Imaging.BitmapSource image,
+                double left,
+                double top,
+                double width,
+                double height)
+            {
+                if (!_allVisible)
+                {
+                    SetAllVisible(true);
+                }
+
+                StickerWindow sticker = new StickerWindow(this, image, left, top, width, height);
+                sticker.Closed += delegate
+                {
+                    _stickers.Remove(sticker);
+                };
+                _stickers.Add(sticker);
+                sticker.Show();
+                NativeMethods.BringToTopMostNoActivate(sticker.Handle);
+            });
+
+            overlay.Closed += delegate
+            {
+                _isCapturing = false;
+            };
+
+            overlay.Show();
+            overlay.Activate();
+        }
+
         public void ToggleAllVisibility()
         {
-            if (_windows.Count == 0)
+            if (_windows.Count == 0 && _stickers.Count == 0)
             {
                 CreateMemo(null, null, null);
                 return;
@@ -118,6 +156,19 @@ namespace KNote
                 }
             }
 
+            foreach (StickerWindow sticker in _stickers.ToArray())
+            {
+                if (visible)
+                {
+                    sticker.Show();
+                    NativeMethods.BringToTopMostNoActivate(sticker.Handle);
+                }
+                else
+                {
+                    sticker.Hide();
+                }
+            }
+
             if (VisibilityStateChanged != null)
             {
                 VisibilityStateChanged(_allVisible);
@@ -138,6 +189,13 @@ namespace KNote
                 win.Topmost = true;
                 NativeMethods.BringToTopMostNoActivate(win.Handle);
             }
+
+            foreach (StickerWindow sticker in _stickers.ToArray())
+            {
+                sticker.Topmost = false;
+                sticker.Topmost = true;
+                NativeMethods.BringToTopMostNoActivate(sticker.Handle);
+            }
         }
 
         public void CloseAll()
@@ -147,6 +205,13 @@ namespace KNote
                 win.Close();
             }
             _windows.Clear();
+
+            foreach (StickerWindow sticker in _stickers.ToArray())
+            {
+                sticker.Close();
+            }
+            _stickers.Clear();
+
             _allVisible = true;
             if (VisibilityStateChanged != null)
             {

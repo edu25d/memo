@@ -17,6 +17,7 @@ namespace KNote
 
         public const int VK_M = 0x4D;
         public const int VK_H = 0x48;
+        public const int VK_S = 0x53;
 
         public static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
         public const uint SWP_NOSIZE = 0x0001;

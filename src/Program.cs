@@ -51,7 +51,9 @@ namespace KNote
                     MessageBox.Show(
                         "K-Note — 화면 위 다정한 메모 노트\n\n" +
                         "• 새 노트 추가: Ctrl + Shift + M (또는 트레이 아이콘 더블클릭 / 상단 '+' 버튼)\n" +
-                        "• 모든 노트 숨김/보이기: Ctrl + Shift + H\n" +
+                        "• 화면 캡처 스티커: Ctrl + Shift + S (드래그 영역 캡처 후 스티커 고정)\n" +
+                        "  - 스티커 조작: 드래그(창 이동), 테두리(창 크기), 휠(이미지 확대·축소), Ctrl+드래그(이미지 이동)\n" +
+                        "• 모든 노트/스티커 숨김·보이기: Ctrl + Shift + H\n" +
                         "• 창 이동: 상단 '⋮⋮ 이동' 드래그 또는 창 위에서 Alt + 드래그\n" +
                         "• 크기 조절: 노트 창 모서리 또는 테두리 드래그\n" +
                         "• 글자 크기: 상단 '가-'/'가+' 또는 Ctrl + 마우스 휠\n" +
@@ -70,6 +72,7 @@ namespace KNote
 
                 trayManager = new TrayManager(
                     delegate { overlayManager.CreateMemo(null, null, null); },
+                    delegate { overlayManager.StartScreenCapture(); },
                     delegate { overlayManager.ToggleAllVisibility(); },
                     delegate { overlayManager.BringAllToFront(); },
                     delegate { overlayManager.CloseAll(); },
@@ -90,6 +93,11 @@ namespace KNote
                     NativeMethods.MOD_CONTROL | NativeMethods.MOD_SHIFT,
                     NativeMethods.VK_H,
                     delegate { overlayManager.ToggleAllVisibility(); });
+
+                hotkeyManager.Register(
+                    NativeMethods.MOD_CONTROL | NativeMethods.MOD_SHIFT,
+                    NativeMethods.VK_S,
+                    delegate { overlayManager.StartScreenCapture(); });
 
                 // Run sticky-note welcome sequence, then spawn 1 default note window
                 IntroSequence.RunAndThen(delegate

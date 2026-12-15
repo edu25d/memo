@@ -29,6 +29,8 @@ echo Building K-Note.exe ...
   src\TrayManager.cs ^
   src\OverlayManager.cs ^
   src\LyricMemoWindow.cs ^
+  src\ScreenCaptureOverlay.cs ^
+  src\StickerWindow.cs ^
   src\IntroSequence.cs ^
   src\Program.cs
 
