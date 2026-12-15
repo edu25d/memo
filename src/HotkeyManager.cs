@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Interop;
 
-namespace LyricOverlay
+namespace KNote
 {
     /// <summary>
     /// Manages global Win32 hotkeys via a hidden message-only HwndSource.
@@ -22,7 +22,7 @@ namespace LyricOverlay
             _singleInstanceMsg = singleInstanceMsg;
             _onSecondInstance = onSecondInstance;
 
-            HwndSourceParameters parameters = new HwndSourceParameters("LyricOverlayHotkeyHost");
+            HwndSourceParameters parameters = new HwndSourceParameters("KNoteHotkeyHost");
             parameters.Width = 0;
             parameters.Height = 0;
             parameters.PositionX = 0;

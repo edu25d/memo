@@ -7,7 +7,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
 
-namespace LyricOverlay
+namespace KNote
 {
     /// <summary>
     /// Borderless, transparent, always-on-top editable lyric overlay ("post-it" style).
@@ -199,7 +199,7 @@ namespace LyricOverlay
             _textScale = new ScaleTransform(_textScaleX, 1.0);
 
             _placeholder = new TextBlock();
-            _placeholder.Text = "여기에 개사한 가사를 입력하세요 (Alt+드래그 이동)";
+            _placeholder.Text = "여기에 내용을 입력하세요 (Alt+드래그 이동)";
             _placeholder.FontFamily = new FontFamily("Malgun Gothic");
             _placeholder.FontSize = 16;
             _placeholder.VerticalAlignment = VerticalAlignment.Center;
@@ -294,9 +294,9 @@ namespace LyricOverlay
 
             panel.Children.Add(CreateSeparator());
 
-            // Horizontal width / syllable spacing scale
-            panel.Children.Add(CreateToolButton("↔-", "글자 폭 좁게 (음표 맞춤)", delegate { AdjustTextScaleX(-0.06); }));
-            panel.Children.Add(CreateToolButton("↔+", "글자 폭 넓게 (음표 맞춤)", delegate { AdjustTextScaleX(0.06); }));
+            // Horizontal width / spacing scale
+            panel.Children.Add(CreateToolButton("↔-", "글자 폭 좁게", delegate { AdjustTextScaleX(-0.06); }));
+            panel.Children.Add(CreateToolButton("↔+", "글자 폭 넓게", delegate { AdjustTextScaleX(0.06); }));
 
             panel.Children.Add(CreateSeparator());
 
@@ -326,13 +326,13 @@ namespace LyricOverlay
             panel.Children.Add(CreateSeparator());
 
             // Duplicate below
-            panel.Children.Add(CreateToolButton("+", "같은 스타일로 아래에 새 가사 창 추가", delegate
+            panel.Children.Add(CreateToolButton("+", "같은 스타일로 아래에 새 노트 추가", delegate
             {
                 _manager.DuplicateBelow(this);
             }));
 
             // Close window
-            Button closeBtn = CreateToolButton("×", "이 가사 창 닫기", delegate { Close(); });
+            Button closeBtn = CreateToolButton("×", "이 노트 닫기", delegate { Close(); });
             closeBtn.Foreground = new SolidColorBrush(Color.FromRgb(255, 150, 150));
             panel.Children.Add(closeBtn);
 
@@ -373,12 +373,12 @@ namespace LyricOverlay
             ContextMenu menu = new ContextMenu();
 
             MenuItem dupItem = new MenuItem();
-            dupItem.Header = "아래에 같은 창 추가 (+)";
+            dupItem.Header = "아래에 같은 노트 추가 (+)";
             dupItem.Click += delegate { _manager.DuplicateBelow(this); };
             menu.Items.Add(dupItem);
 
             MenuItem newItem = new MenuItem();
-            newItem.Header = "새 가사 창 추가 (Ctrl+Shift+M)";
+            newItem.Header = "새 노트 추가 (Ctrl+Shift+M)";
             newItem.Click += delegate { _manager.CreateMemo(null, null, null); };
             menu.Items.Add(newItem);
 
@@ -404,14 +404,14 @@ namespace LyricOverlay
             menu.Items.Add(resetScaleItem);
 
             MenuItem clearItem = new MenuItem();
-            clearItem.Header = "가사 내용 비우기";
+            clearItem.Header = "내용 비우기";
             clearItem.Click += delegate { _textBox.Clear(); };
             menu.Items.Add(clearItem);
 
             menu.Items.Add(new Separator());
 
             MenuItem closeItem = new MenuItem();
-            closeItem.Header = "이 창 닫기";
+            closeItem.Header = "이 노트 닫기";
             closeItem.Click += delegate { Close(); };
             menu.Items.Add(closeItem);
 

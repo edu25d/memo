@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace LyricOverlay
+namespace KNote
 {
     internal static class NativeMethods
     {

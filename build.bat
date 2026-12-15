@@ -9,12 +9,13 @@ if not exist "%CSC%" (
     exit /b 1
 )
 
-echo Building LyricOverlay.exe ...
+echo Building K-Note.exe ...
 "%CSC%" ^
   /nologo ^
   /target:winexe ^
   /optimize+ ^
-  /out:LyricOverlay.exe ^
+  /win32icon:assets\k-note.ico ^
+  /out:K-Note.exe ^
   /r:"%WPF%\PresentationCore.dll" ^
   /r:"%WPF%\PresentationFramework.dll" ^
   /r:"%WPF%\WindowsBase.dll" ^
@@ -33,5 +34,5 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [OK] Built LyricOverlay.exe successfully.
+echo [OK] Built K-Note.exe successfully.
 endlocal

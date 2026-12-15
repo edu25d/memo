@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 
-namespace LyricOverlay
+namespace KNote
 {
     /// <summary>
     /// Style snapshot passed when duplicating an existing lyric box.

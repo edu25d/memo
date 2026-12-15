@@ -2,12 +2,12 @@ using System;
 using System.Threading;
 using System.Windows;
 
-namespace LyricOverlay
+namespace KNote
 {
     internal static class Program
     {
-        private const string MutexName = "Local\\LyricOverlay_SingleInstance_Mutex_v1";
-        private const string ActivateMessageName = "LyricOverlay_AddMemo_Message_v1";
+        private const string MutexName = "Local\\KNote_SingleInstance_Mutex_v1";
+        private const string ActivateMessageName = "KNote_AddNote_Message_v1";
 
         [STAThread]
         public static int Main(string[] args)
@@ -49,16 +49,16 @@ namespace LyricOverlay
                 Action showHelp = delegate
                 {
                     MessageBox.Show(
-                        "음악 악보 위 개사 가사 오버레이 사용 안내\n\n" +
-                        "• 새 가사 창 추가: Ctrl + Shift + M (또는 트레이 아이콘 더블클릭 / 상단 '+' 버튼)\n" +
-                        "• 모든 가사 창 숨김/보이기: Ctrl + Shift + H\n" +
+                        "K-Note — 화면 위 다정한 오버레이 노트\n\n" +
+                        "• 새 노트 추가: Ctrl + Shift + M (또는 트레이 아이콘 더블클릭 / 상단 '+' 버튼)\n" +
+                        "• 모든 노트 숨김/보이기: Ctrl + Shift + H\n" +
                         "• 창 이동: 상단 '⋮⋮ 이동' 드래그 또는 창 위에서 Alt + 드래그\n" +
-                        "• 크기 조절: 가사 창 모서리 또는 테두리 드래그\n" +
+                        "• 크기 조절: 노트 창 모서리 또는 테두리 드래그\n" +
                         "• 글자 크기: 상단 '가-'/'가+' 또는 Ctrl + 마우스 휠\n" +
-                        "• 음표 간격 맞춤: 상단 '↔-'/'↔+'로 글자 폭 조절\n" +
+                        "• 글자 폭 맞춤: 상단 '↔-'/'↔+'로 자간·폭 조절\n" +
                         "• 글자 정렬: 상단 정렬 버튼으로 왼쪽/가운데/오른쪽 전환 (우클릭 메뉴에서도 선택 가능)\n\n" +
                         "프로그램을 완전히 끝내려면 오른쪽 아래 트레이 아이콘에서 [종료]를 눌러주세요.",
-                        "가사 오버레이 안내",
+                        "K-Note 사용 안내",
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
                 };
@@ -97,7 +97,7 @@ namespace LyricOverlay
                 if (!mRegistered)
                 {
                     trayManager.ShowBalloon(
-                        "가사 오버레이",
+                        "K-Note",
                         "Ctrl+Shift+M 단축키가 다른 프로그램과 겹쳐 트레이 메뉴를 이용해 주세요.");
                 }
 
