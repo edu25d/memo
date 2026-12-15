@@ -18,6 +18,7 @@ namespace KNote
 
         public TrayManager(
             Action onAddMemo,
+            Action onCaptureSticker,
             Action onToggleAllVisibility,
             Action onBringAllToFront,
             Action onCloseAll,
@@ -31,6 +32,10 @@ namespace KNote
             WinForms.ToolStripMenuItem addItem = new WinForms.ToolStripMenuItem("새 노트 추가 (Ctrl+Shift+M)");
             addItem.Click += delegate { if (onAddMemo != null) onAddMemo(); };
             menu.Items.Add(addItem);
+
+            WinForms.ToolStripMenuItem captureItem = new WinForms.ToolStripMenuItem("화면 캡처 스티커 (Ctrl+Shift+S)");
+            captureItem.Click += delegate { if (onCaptureSticker != null) onCaptureSticker(); };
+            menu.Items.Add(captureItem);
 
             _toggleVisibilityItem = new WinForms.ToolStripMenuItem("모든 노트 숨기기 (Ctrl+Shift+H)");
             _toggleVisibilityItem.Click += delegate { if (onToggleAllVisibility != null) onToggleAllVisibility(); };
