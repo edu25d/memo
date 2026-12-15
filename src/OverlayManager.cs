@@ -14,6 +14,7 @@ namespace KNote
         public double FontSize { get; set; }
         public double TextScaleX { get; set; }
         public HorizontalAlignment TextAlignment { get; set; }
+        public VerticalAlignment VerticalTextAlignment { get; set; }
         public int ThemeIndex { get; set; }
         public int OpacityIndex { get; set; }
     }
